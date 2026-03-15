@@ -11,17 +11,6 @@ export type LogMessage =
 // -------------------------------------------------
 // Ad-hoc (user-scripted) test case execution (IDE)
 // -------------------------------------------------
-// The user writes a Java-like script snippet (TestNG-ish) and the backend
-// executes it in a controlled runner (Java Selenium service).
-//
-// Example snippet:
-// softAssert.assertEquals(driver.getTitle(),"Swag Labs", ...);
-// System.out.println(">>> TEST START");
-// driver.click("standard_user");
-// driver.sendKeys("secret_sauce");
-// System.out.println(">>> TEST END");
-// softAssert.assertAll();
-
 export type RunnerExecuteRequest = {
   testName: string;
   script: string;
@@ -34,4 +23,34 @@ export type RunnerExecuteRequest = {
 export type RunnerExecuteResponse = {
   runId: string;
   liveViewUrl?: string;
+};
+
+// -------------------------------------------------
+// Dashboard / Statistics
+// -------------------------------------------------
+export type RecentRun = {
+  runId: string;
+  runNumber?: number;
+  testName: string;
+  status: 'RUNNING' | 'PASSED' | 'FAILED';
+  startedAt?: string;
+  endedAt?: string;
+  durationMs?: number;
+  healedCount?: number;
+  nonHealedCount?: number;
+};
+
+export type DashboardStatsResponse = {
+  totalRuns: number;
+  passRate: number; // 0-100
+  healingRate: number; // 0-100
+  avgExecutionTimeSec: number;
+
+  passedRuns: number;
+  failedRuns: number;
+
+  healed: number;
+  nonHealed: number;
+
+  recentRuns: RecentRun[];
 };
