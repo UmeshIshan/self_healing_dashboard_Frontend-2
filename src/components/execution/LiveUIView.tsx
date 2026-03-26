@@ -19,11 +19,6 @@ export function LiveUIView({
       </div>
 
       <div className="p-4 space-y-3">
-        {/* <div className="text-sm text-slate-600">
-          Paste the live stream URL from your backend (noVNC / remote browser /
-          trace viewer).
-        </div> */}
-
         <input
           className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm"
           value={liveViewUrl}
