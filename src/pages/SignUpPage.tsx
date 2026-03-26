@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
-import { Beaker, Mail, Lock, ArrowRight, UserPlus } from 'lucide-react';
+import { BugPlay, Mail, Lock, ArrowRight, UserPlus } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { API_BASE_URL } from '../lib/config';
 
@@ -61,7 +61,7 @@ export function SignUpPage() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center justify-center p-3 bg-blue-600 rounded-xl shadow-lg mb-4"
           >
-            <Beaker className="w-8 h-8 text-white" />
+            <BugPlay className="w-8 h-8 text-white" />
           </motion.div>
 
           <motion.h1
@@ -70,7 +70,7 @@ export function SignUpPage() {
             transition={{ delay: 0.1 }}
             className="text-3xl font-bold text-slate-900 tracking-tight"
           >
-            Start your free trial
+            Sign In to Repath
           </motion.h1>
 
           <motion.p
@@ -142,7 +142,7 @@ export function SignUpPage() {
         >
           Already have an account?{' '}
           <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">
-            Sign in
+            Log in
           </Link>
         </motion.p>
       </div>

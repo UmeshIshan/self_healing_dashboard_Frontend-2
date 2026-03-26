@@ -4,7 +4,7 @@ import {
   PlayCircle,
   BarChart3,
   LogOut,
-  Beaker } from
+  BugPlay } from
 'lucide-react';
 import { motion } from 'framer-motion';
 export function Sidebar() {
@@ -31,10 +31,10 @@ export function Sidebar() {
       <div className="p-6 border-b border-slate-100">
         <div className="flex items-center space-x-3">
           <div className="p-2 bg-blue-600 rounded-lg">
-            <Beaker className="w-6 h-6 text-white" />
+            <BugPlay className="w-6 h-6 text-white" />
           </div>
           <span className="text-xl font-bold text-slate-900 tracking-tight">
-            TestFlow
+            Repath
           </span>
         </div>
       </div>

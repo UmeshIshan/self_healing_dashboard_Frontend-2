@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Outlet, Navigate, useLocation } from 'react-router-dom';
 import { Sidebar } from '../components/Sidebar';
-import { Menu } from 'lucide-react';
+import { BugPlay, Menu } from 'lucide-react';
 export function DashboardLayout() {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -18,7 +18,10 @@ export function DashboardLayout() {
 
       {/* Mobile Header */}
       <div className="md:hidden bg-white border-b border-slate-200 p-4 flex items-center justify-between sticky top-0 z-20">
-        <span className="font-bold text-lg text-slate-900">TestFlow</span>
+        <div className="p-1.5 bg-blue-600 rounded-lg">
+          <BugPlay className="w-5 h-5 text-white" />
+        </div>
+        <span className="font-bold text-lg text-slate-900">Repath</span>
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="p-2 text-slate-600 hover:bg-slate-100 rounded-lg">

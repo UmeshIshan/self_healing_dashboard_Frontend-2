@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
-import { ProgressBar } from '../components/ui/ProgressBar';
 import { RotateCw, Terminal, MonitorPlay, Settings } from 'lucide-react';
 
 import { executeAdhocTest } from '../lib/runApi';
@@ -13,11 +12,14 @@ import { LiveUIView } from '../components/execution/LiveUIView';
 
 type ActivePanel = 'runner' | 'logs' | 'live';
 
-const DEFAULT_SCRIPT = `softAssert.assertEquals(driver.getTitle(), "Swag Labs", "Title should contain DEMOQA");
+const DEFAULT_SCRIPT = `
 System.out.println(">>> TEST START");
-driver.click("standard_user");
-driver.sendKeys("secret_sauce");
+driver.get("https://your-app.com/login");
+driver.sendKeys("Xpath", "admin");
+driver.sendKeys("Xpath", "secret123");
+driver.click("Xpath");
 System.out.println(">>> TEST END");
+softAssert.assertEquals(driver.getTitle(), "Site Title", "Titles not equals");
 softAssert.assertAll();`;
 
 export function TestExecutionPage() {
@@ -48,8 +50,6 @@ export function TestExecutionPage() {
 
   // Live UI view URL (noVNC / remote browser / trace viewer)
   const [liveViewUrl, setLiveViewUrl] = useState<string>('about:blank');
-
-  const overallProgress = streamedProgress ?? 0;
 
   const statusBadge = useMemo(() => {
     if (!runId && !isRunning) return <Badge variant="neutral">Idle</Badge>;
@@ -139,17 +139,6 @@ export function TestExecutionPage() {
         </div>
       </div>
 
-      {/* Overall progress */}
-      {isRunning && (
-        <Card className="bg-blue-50 border-blue-100">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-blue-900">Execution in progress...</span>
-            <span className="text-sm font-bold text-blue-700">{overallProgress}%</span>
-          </div>
-          <ProgressBar progress={overallProgress} variant="default" className="h-2" />
-        </Card>
-      )}
-
       {/* Main split layout */}
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-5">
         {/* Left: IDE runner */}
@@ -163,18 +152,6 @@ export function TestExecutionPage() {
             onRun={runTest}
           />
 
-          <Card className="p-4">
-            <div className="text-sm font-medium text-slate-900 mb-1">Backend endpoints expected</div>
-            <ul className="text-sm text-slate-600 list-disc pl-5 space-y-1">
-              <li>
-                <span className="font-mono">POST /runner/execute</span> → returns{' '}
-                <span className="font-mono">{'{ runId, liveViewUrl? }'}</span>
-              </li>
-              <li>
-                <span className="font-mono">WS /ws/runs/{'{runId}'}/logs</span> → streams log/progress/status
-              </li>
-            </ul>
-          </Card>
         </div>
 
         {/* Right: logs + live */}
@@ -219,7 +196,7 @@ export function TestExecutionPage() {
             <Card className="p-5">
               <div className="text-sm text-slate-600">
                 Use the left panel to write/paste your script and start execution. The Logs and Live UI
-                tabs will show real-time execution once your backend streams data.
+                tabs will show real-time execution once the execution starts.
               </div>
             </Card>
           )}

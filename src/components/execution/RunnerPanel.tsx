@@ -1,7 +1,6 @@
 import React from 'react';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
-import { Badge } from '../ui/Badge';
 import { Play, FileCode2 } from 'lucide-react';
 
 // NOTE:
@@ -26,11 +25,10 @@ export function RunnerPanel(props: {
           <div>
             <div className="text-lg font-semibold text-slate-900">Execution Console (IDE)</div>
             <div className="text-sm text-slate-500">
-              Paste your scripted test steps (Java/TestNG-style). Click Run to execute and stream logs + live UI.
+              write your scripted test steps (Java/TestNG-style). Click Run to execute.
             </div>
           </div>
         </div>
-        <Badge variant="neutral">Script Runner</Badge>
       </div>
 
       <div className="space-y-1">
@@ -47,7 +45,6 @@ export function RunnerPanel(props: {
       <div className="space-y-1">
         <div className="flex items-center justify-between">
           <div className="text-xs font-medium text-slate-600">Script</div>
-          <div className="text-xs text-slate-500">Backend executes this snippet in your Selenium runner.</div>
         </div>
 
         <textarea
@@ -56,11 +53,30 @@ export function RunnerPanel(props: {
           onChange={(e) => onChangeScript(e.target.value)}
           disabled={isRunning}
           spellCheck={false}
-          placeholder={`softAssert.assertEquals(driver.getTitle(),"Swag Labs", "Title should contain DEMOQA");\nSystem.out.println(\">>> TEST START\");\ndriver.click(\"standard_user\");\ndriver.sendKeys(\"secret_sauce\");\nSystem.out.println(\">>> TEST END\");\nsoftAssert.assertAll();`}
+          placeholder={
+          `// Step 1: Open the login page
+          driver.get("https://your-app.com/login");
+
+          // Step 2: Enter your credentials
+          driver.sendKeys("username", "admin");
+          driver.sendKeys("password", "secret123");
+
+          // Step 3: Click the login button
+          driver.click("loginButton");
+
+          // Step 4: Check the page title after login
+          softAssert.assertEquals(
+            driver.getTitle(),
+            "Dashboard",
+            "Page title should be Dashboard after login"
+          );
+
+          softAssert.assertAll();`
+          }
         />
 
         <div className="text-xs text-slate-500">
-          Tip: keep each statement on a new line. Your backend can parse/interpret or compile/run this snippet.
+          Tip: keep each statement on a new line for clear execution.
         </div>
       </div>
 

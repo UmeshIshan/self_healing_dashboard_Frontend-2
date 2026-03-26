@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Beaker, ArrowRight, Rocket } from 'lucide-react';
+import { BugPlay, ArrowRight, Rocket } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export function WelcomeBackPage() {
@@ -23,7 +23,7 @@ export function WelcomeBackPage() {
             transition={{ duration: 0.5 }}
             className="inline-flex items-center justify-center p-3 bg-blue-600 rounded-xl shadow-lg mb-4"
           >
-            <Beaker className="w-8 h-8 text-white" />
+            <BugPlay className="w-8 h-8 text-white" />
           </motion.div>
 
           <motion.h1
@@ -32,7 +32,7 @@ export function WelcomeBackPage() {
             transition={{ delay: 0.1 }}
             className="text-3xl font-bold text-slate-900 tracking-tight"
           >
-            Welcome back
+            Welcome to Repath
           </motion.h1>
 
           <motion.p
@@ -54,7 +54,7 @@ export function WelcomeBackPage() {
               rightIcon={<ArrowRight className="w-4 h-4" />}
               onClick={() => navigate('/login')}
             >
-              Sign in
+              Log in
             </Button>
 
             <Button
@@ -65,7 +65,7 @@ export function WelcomeBackPage() {
               rightIcon={<Rocket className="w-4 h-4" />}
               onClick={() => navigate('/signup')}
             >
-              Start a free trial
+              Create a new account
             </Button>
           </div>
         </Card>
@@ -76,7 +76,7 @@ export function WelcomeBackPage() {
           transition={{ delay: 0.4 }}
           className="text-center mt-6 text-sm text-slate-500"
         >
-          You can create an account in seconds and then sign in.
+          You can create an account in seconds and then log in.
         </motion.p>
       </div>
     </div>
