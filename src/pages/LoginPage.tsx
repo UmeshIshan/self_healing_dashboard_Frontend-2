@@ -14,6 +14,7 @@ export function LoginPage() {
 
   const [error, setError] = useState<string>('');
 
+  // Save the login token in the browser so the user stays logged in
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (token) navigate('/dashboard/tests', { replace: true });
@@ -140,7 +141,7 @@ export function LoginPage() {
               isLoading={isLoading}
               rightIcon={!isLoading && <ArrowRight className="w-4 h-4" />}>
 
-              Sign In
+              Log In
             </Button>
           </form>
         </Card>

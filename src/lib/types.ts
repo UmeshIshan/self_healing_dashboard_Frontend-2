@@ -1,20 +1,12 @@
-export type RunEnv = 'UAT' | 'STAGING' | 'PROD-LIKE';
-
-// ----------------------------
-// Realtime log stream messages
-// ----------------------------
+//  Describes the three types of messages the backend can push over WebSocket
 export type LogMessage =
   | { type: 'log'; line: string }
   | { type: 'status'; status: 'running' | 'completed' | 'failed' }
-  | { type: 'progress'; progress: number };
 
-// -------------------------------------------------
-// Ad-hoc (user-scripted) test case execution (IDE)
-// -------------------------------------------------
+//request to execute the test cases
 export type RunnerExecuteRequest = {
   testName: string;
   script: string;
-  // Optional hints (you can ignore these in backend if you want)
   baseUrl?: string;
   browser?: 'chrome' | 'firefox';
   headless?: boolean;
@@ -25,9 +17,8 @@ export type RunnerExecuteResponse = {
   liveViewUrl?: string;
 };
 
-// -------------------------------------------------
-// Dashboard / Statistics
-// -------------------------------------------------
+
+// The details of a single test run shown in the Recent Runs table
 export type RecentRun = {
   runId: string;
   runNumber?: number;

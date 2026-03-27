@@ -88,6 +88,7 @@ export function StatisticsPage() {
     };
   }, []);
 
+  // These calculations only re-run when new data arrives, not on every render
   const pieData = useMemo(() => {
     return [
       { name: 'Passed', value: data?.passedRuns ?? 0 },
@@ -110,7 +111,7 @@ export function StatisticsPage() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <p className="text-slate-500">User-wise execution stats from MongoDB logs</p>
+          <p className="text-slate-500">Your test execution history and healing metrics</p>
         </div>
         <button
           className="text-sm text-slate-500 hover:text-slate-900"

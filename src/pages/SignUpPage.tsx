@@ -24,6 +24,7 @@ export function SignUpPage() {
     e.preventDefault();
     setError('');
 
+    // Make sure both password fields are the same before we send the request
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
@@ -42,7 +43,7 @@ export function SignUpPage() {
         throw new Error(body || `Registration failed (${res.status})`);
       }
 
-      // Per your flow: after sign up -> navigate to login
+      // after sign up -> navigate to login
       navigate('/login');
     } catch (err: any) {
       setError(err?.message || 'Registration failed');

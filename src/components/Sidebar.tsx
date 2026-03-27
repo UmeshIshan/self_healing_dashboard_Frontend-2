@@ -22,6 +22,8 @@ export function Sidebar() {
     label: 'Dashboard'
   }];
 
+// The navigation panel on the left side of the dashboard.
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     navigate('/');

@@ -2,6 +2,7 @@ import React from 'react';
 import { Card } from '../ui/Card';
 import { MonitorPlay } from 'lucide-react';
 
+// The stream comes from the Selenium Grid container running in Docker.
 export function LiveUIView({
   liveViewUrl,
   onChangeUrl

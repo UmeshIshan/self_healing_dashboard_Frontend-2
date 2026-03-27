@@ -3,10 +3,6 @@ import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Play, FileCode2 } from 'lucide-react';
 
-// NOTE:
-// This is a UI "IDE" panel, not a TestNG suite launcher.
-// The user writes a Java-like snippet and your backend executes it in a controlled runner.
-
 export function RunnerPanel(props: {
   testName: string;
   script: string;
@@ -51,6 +47,7 @@ export function RunnerPanel(props: {
           className="w-full border border-slate-200 rounded-md px-3 py-2 text-sm font-mono min-h-[260px] leading-5"
           value={script}
           onChange={(e) => onChangeScript(e.target.value)}
+          // Grey out the input fields while a test is in progress
           disabled={isRunning}
           spellCheck={false}
           placeholder={

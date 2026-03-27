@@ -1,4 +1,7 @@
 import React from 'react';
+/*
+ Card — a reusable white box used to group related content on a page.
+*/
 import { motion, HTMLMotionProps } from 'framer-motion';
 interface CardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;

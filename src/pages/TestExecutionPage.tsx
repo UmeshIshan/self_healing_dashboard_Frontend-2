@@ -12,6 +12,7 @@ import { LiveUIView } from '../components/execution/LiveUIView';
 
 type ActivePanel = 'runner' | 'logs' | 'live';
 
+// The sample test script that is shown in the editor when the page first loads
 const DEFAULT_SCRIPT = `
 System.out.println(">>> TEST START");
 driver.get("https://your-app.com/login");
@@ -27,7 +28,7 @@ export function TestExecutionPage() {
   const [testName, setTestName] = useState('Login - scripted');
   const [script, setScript] = useState(DEFAULT_SCRIPT);
 
-  // UI panels
+  // Keeps track of which tab is currently open
   const [activePanel, setActivePanel] = useState<ActivePanel>('runner');
 
   // Run lifecycle
@@ -36,21 +37,19 @@ export function TestExecutionPage() {
   // NEW: tracks "API request in progress" before WS becomes active
   const [startPending, setStartPending] = useState(false);
 
-  // Streamed logs/progress/status
+  // Connect to the live log stream using the run ID
   const {
     lines: streamedLines,
-    progress: streamedProgress,
     status: streamedStatus,
   } = useRunLogs(runId);
 
-  // Single source of truth for disabling UI:
-  // - startPending: request is being made
-  // - streamedStatus==='running': WS says running
+  // The test is considered "running" if we are waiting for the backend
   const isRunning = startPending || streamedStatus === 'running';
 
   // Live UI view URL (noVNC / remote browser / trace viewer)
   const [liveViewUrl, setLiveViewUrl] = useState<string>('about:blank');
 
+  // Shows the current test state as a small badge
   const statusBadge = useMemo(() => {
     if (!runId && !isRunning) return <Badge variant="neutral">Idle</Badge>;
     if (streamedStatus === 'failed') return <Badge variant="error">Failed</Badge>;
@@ -60,8 +59,7 @@ export function TestExecutionPage() {
   }, [runId, isRunning, streamedStatus]);
 
   const clearLogs = () => {
-    // streamed logs are driven by socket; clearing is optional UX
-    // easiest: drop runId which resets hook state
+    // Clears everything and returns the page to its original state
     setRunId(null);
   };
 
@@ -75,7 +73,7 @@ export function TestExecutionPage() {
   };
 
   const runTest = async () => {
-    // If already running, don't start another
+    // If already running, don't start another test
     if (isRunning) return;
 
     // Disable UI immediately (even before runId is returned)
@@ -146,7 +144,7 @@ export function TestExecutionPage() {
           <RunnerPanel
             testName={testName}
             script={script}
-            isRunning={isRunning} // ✅ disables editor + shows Running state
+            isRunning={isRunning} // disables editor + shows Running state
             onChangeTestName={setTestName}
             onChangeScript={setScript}
             onRun={runTest}

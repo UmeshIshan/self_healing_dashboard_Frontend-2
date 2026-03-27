@@ -1,4 +1,7 @@
 import React from 'react';
+/**
+* Used across the app to show test run states like Idle, Running, Passed, Failed.
+*/
 interface BadgeProps {
   variant?: 'success' | 'warning' | 'error' | 'neutral' | 'info';
   children: React.ReactNode;

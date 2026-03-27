@@ -1,4 +1,7 @@
 import React from 'react';
+/*
+ Button — the reusable button component used everywhere in the app.
+*/
 import { Loader2 } from 'lucide-react';
 import { motion, HTMLMotionProps } from 'framer-motion';
 interface ButtonProps extends Omit<HTMLMotionProps<'button'>, 'children'> {

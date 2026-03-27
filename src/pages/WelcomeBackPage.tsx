@@ -5,6 +5,8 @@ import { Button } from '../components/ui/Button';
 import { BugPlay, ArrowRight, Rocket } from 'lucide-react';
 import { motion } from 'framer-motion';
 
+// Welcome page , first page users see when they open the app.
+
 export function WelcomeBackPage() {
   const navigate = useNavigate();
 

@@ -12,6 +12,7 @@ export function LogsConsole({
 }) {
   const endRef = useRef<HTMLDivElement | null>(null);
 
+  // Every time a new log line arrives, scroll to the bottom automatically
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [lines]);

@@ -4,7 +4,6 @@ import type { LogMessage } from '../lib/types';
 
 export function useRunLogs(runId: string | null) {
   const [lines, setLines] = useState<string[]>([]);
-  const [progress, setProgress] = useState<number>(0);
   const [status, setStatus] = useState<
     'idle' | 'running' | 'completed' | 'failed'
   >('idle');
@@ -14,16 +13,16 @@ export function useRunLogs(runId: string | null) {
   useEffect(() => {
     if (!runId) return;
 
+    // Reset everything from any previous run before starting fresh run
     setLines([]);
-    setProgress(0);
     setStatus('running');
 
+    // Open a live connection to the backend using the run ID
     const ws = new WebSocket(`${WS_BASE_URL}/ws/runs/${runId}/logs`);
     wsRef.current = ws;
 
     const endRun = (finalStatus: 'completed' | 'failed') => {
       setStatus(finalStatus);
-      // Close WS so UI can unlock immediately
       try { ws.close(); } catch {}
     };
 
@@ -37,40 +36,38 @@ export function useRunLogs(runId: string | null) {
         if (msg.type === 'log') {
           setLines((p) => [...p, msg.line]);
 
-          // ✅ Detect end/fail even when backend sends plain text inside msg.line
+          // Check if this log line signals the test has ended
           if (msg.line.includes('>>> TEST FAILED')) return endRun('failed');
           if (msg.line.includes('>>> TEST END')) return endRun('completed');
         }
-
-        if (msg.type === 'progress') setProgress(msg.progress);
 
         if (msg.type === 'status') {
           const next = msg.status === 'running' ? 'running' : msg.status;
           setStatus(next);
 
-          // ✅ If backend sends terminal status, end run
+          // If backend sends terminal status, end run
           if (next === 'failed' || next === 'completed') {
             try { ws.close(); } catch {}
           }
         }
       } catch {
-        // ✅ Raw text mode
+
         setLines((p) => [...p, raw]);
 
-        // ✅ Detect terminal states from raw text
+        // Check if this log line signals the test has ended
         if (raw.includes('>>> TEST FAILED')) return endRun('failed');
         if (raw.includes('>>> TEST END')) return endRun('completed');
       }
     };
 
     ws.onerror = () => {
-      // If WS errors, consider run failed so UI unlocks
+      // If web socket errors, consider run failed so UI unlocks
       setLines((p) => [...p, '>>> WS ERROR']);
       setStatus('failed');
     };
 
     ws.onclose = () => {
-      // ✅ Do NOT always mark as completed.
+      // Do NOT always mark as completed.
       // If we already set failed/completed, keep it.
       setStatus((s) => (s === 'running' ? 'completed' : s));
     };
@@ -81,5 +78,5 @@ export function useRunLogs(runId: string | null) {
     };
   }, [runId]);
 
-  return { lines, progress, status };
+  return { lines, status };
 }

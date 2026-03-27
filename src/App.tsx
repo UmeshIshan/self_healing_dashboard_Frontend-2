@@ -12,6 +12,7 @@ import { SignUpPage } from './pages/SignUpPage';
 import { TestExecutionPage } from './pages/TestExecutionPage';
 import { StatisticsPage } from './pages/StatisticsPage';
 
+// Root of the React application. Sets up client-side routing using React Router.
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const token = localStorage.getItem('token');
   return token ? <>{children}</> : <Navigate to="/" replace />;

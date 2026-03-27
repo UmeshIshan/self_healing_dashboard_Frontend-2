@@ -5,9 +5,8 @@ import type {
   DashboardStatsResponse
 } from './types';
 
-// Executes a user-entered / ad-hoc test definition (IDE-style runner).
-// Backend expected:
-//   POST /runner/execute  -> { runId, liveViewUrl? }
+// Sends the test script to the backend to start running it.
+// The backend returns a run ID, which we use to listen to live logs.
 export async function executeAdhocTest(
   payload: RunnerExecuteRequest
 ): Promise<RunnerExecuteResponse> {
@@ -29,7 +28,8 @@ export async function executeAdhocTest(
   return res.json();
 }
 
-// Dashboard stats (user-wise) from MongoDB
+// Get user's test history and statistics.
+// This data is displayed on the Dashboard page.
 export async function fetchDashboardStats(): Promise<DashboardStatsResponse> {
   const token = localStorage.getItem('token');
   const res = await fetch(`${API_BASE_URL}/dashboard/stats`, {
@@ -45,19 +45,4 @@ export async function fetchDashboardStats(): Promise<DashboardStatsResponse> {
   }
 
   return res.json();
-}
-
-// Optional
-export async function stopRun(runId: string): Promise<void> {
-  const token = localStorage.getItem('token');
-  const res = await fetch(`${API_BASE_URL}/runs/${runId}/stop`, {
-    method: 'POST',
-    headers: {
-      ...(token ? { Authorization: `Bearer ${token}` } : {})
-    }
-  });
-  if (!res.ok) {
-    const body = await res.text().catch(() => '');
-    throw new Error(`Failed to stop run (${res.status}). ${body}`);
-  }
 }

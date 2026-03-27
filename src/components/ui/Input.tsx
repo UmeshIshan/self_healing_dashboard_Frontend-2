@@ -1,4 +1,5 @@
 import React, { useId } from 'react';
+/* Input — a reusable text input field used across all forms in the app.*/
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   error?: string;
